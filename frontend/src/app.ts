@@ -90,9 +90,11 @@ function renderBookGrid(container: HTMLElement, books: Book[]): void {
 function renderBookCard(book: Book): string {
   const coverSrc = book.cover_url || "/placeholder.svg";
   const date = new Date(book.created_at).toLocaleDateString();
+  const isNew = (Date.now() - new Date(book.created_at).getTime()) < 7 * 24 * 60 * 60 * 1000;
 
   return `
     <div class="book-card" data-id="${book.id}">
+      ${isNew ? '<span class="badge-new">New</span>' : ""}
       <img src="${coverSrc}" alt="${escapeHtml(book.title)}" onerror="this.src='/placeholder.svg'">
       <div class="book-card-body">
         <h3>${escapeHtml(book.title)}</h3>
