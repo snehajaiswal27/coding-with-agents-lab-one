@@ -1,0 +1,6 @@
+node_modules/
+frontend/public/app.js
+frontend/public/app.js.map
+dist/
+CLAUDE.local.md
+.claude/plans/*

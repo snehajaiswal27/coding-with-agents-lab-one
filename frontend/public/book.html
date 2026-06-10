@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ShelfLife - Book Detail</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header>
+    <nav>
+      <a href="/" class="logo">ShelfLife</a>
+      <div class="nav-links">
+        <a href="/">Catalog</a>
+        <a href="/stats.html">Stats</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section id="book-detail" class="book-detail">
+      <p>Loading...</p>
+    </section>
+
+    <section class="reviews-section">
+      <h2>Reviews</h2>
+      <div id="reviews-list"></div>
+
+      <h3>Leave a Review</h3>
+      <form id="review-form">
+        <div class="star-rating">
+          <span class="star" data-value="1">&#9733;</span>
+          <span class="star" data-value="2">&#9733;</span>
+          <span class="star" data-value="3">&#9733;</span>
+          <span class="star" data-value="4">&#9733;</span>
+          <span class="star" data-value="5">&#9733;</span>
+          <input type="hidden" id="review-rating" value="0">
+        </div>
+        <textarea id="review-text" placeholder="Write your review..." rows="3" required></textarea>
+        <button type="submit">Submit Review</button>
+      </form>
+    </section>
+  </main>
+
+  <script src="/app.js"></script>
+</body>
+</html>

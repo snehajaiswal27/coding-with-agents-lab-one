@@ -1,0 +1,444 @@
+[
+  {
+    "id": 1,
+    "title": "The Lord of the Rings",
+    "author": "J.R.R. Tolkien",
+    "genre": "Fantasy",
+    "cover_url": "https://covers.openlibrary.org/b/isbn/9780618640157-M.jpg",
+    "created_at": "2026-01-15T10:30:00Z",
+    "reviews": [
+      {
+        "id": 1,
+        "book_id": 1,
+        "rating": 5,
+        "text": "A masterpiece of world-building and storytelling. Tolkien created something truly timeless.",
+        "created_at": "2026-01-16T14:20:00Z"
+      },
+      {
+        "id": 2,
+        "book_id": 1,
+        "rating": 5,
+        "text": "The depth of the lore is unmatched. Every re-read reveals something new.",
+        "created_at": "2026-01-18T09:15:00Z"
+      },
+      {
+        "id": 3,
+        "book_id": 1,
+        "rating": 4,
+        "text": "Brilliant but the pacing drags in parts. Still an essential read.",
+        "created_at": "2026-01-20T16:45:00Z"
+      }
+    ]
+  },
+  {
+    "id": 2,
+    "title": "Foundation",
+    "author": "Isaac Asimov",
+    "genre": "Sci-Fi",
+    "cover_url": "https://covers.openlibrary.org/b/isbn/9780553293357-M.jpg",
+    "created_at": "2026-01-14T08:00:00Z",
+    "reviews": [
+      {
+        "id": 4,
+        "book_id": 2,
+        "rating": 5,
+        "text": "Asimov's vision of psychohistory is genius. The scope of this series is breathtaking.",
+        "created_at": "2026-01-15T11:30:00Z"
+      },
+      {
+        "id": 5,
+        "book_id": 2,
+        "rating": 4,
+        "text": "Ideas-driven sci-fi at its best. Characters are secondary but the concepts carry it.",
+        "created_at": "2026-01-17T13:00:00Z"
+      }
+    ]
+  },
+  {
+    "id": 3,
+    "title": "Pride and Prejudice",
+    "author": "Jane Austen",
+    "genre": "Literary Fiction",
+    "cover_url": "https://covers.openlibrary.org/b/isbn/9780141439518-M.jpg",
+    "created_at": "2026-01-13T15:00:00Z",
+    "reviews": [
+      {
+        "id": 6,
+        "book_id": 3,
+        "rating": 5,
+        "text": "Austen's wit is razor-sharp. Elizabeth Bennet is one of literature's greatest characters.",
+        "created_at": "2026-01-14T10:00:00Z"
+      },
+      {
+        "id": 7,
+        "book_id": 3,
+        "rating": 4,
+        "text": "Surprisingly funny and insightful. The social commentary still resonates today.",
+        "created_at": "2026-01-16T15:30:00Z"
+      }
+    ]
+  },
+  {
+    "id": 4,
+    "title": "1984",
+    "author": "George Orwell",
+    "genre": "Sci-Fi",
+    "cover_url": "https://covers.openlibrary.org/b/isbn/9780451524935-M.jpg",
+    "created_at": "2026-01-12T09:00:00Z",
+    "reviews": [
+      {
+        "id": 8,
+        "book_id": 4,
+        "rating": 5,
+        "text": "Terrifyingly prescient. This book feels more relevant every year.",
+        "created_at": "2026-01-13T12:00:00Z"
+      },
+      {
+        "id": 9,
+        "book_id": 4,
+        "rating": 4,
+        "text": "Bleak but essential. The world-building of Oceania is hauntingly detailed.",
+        "created_at": "2026-01-15T08:45:00Z"
+      }
+    ]
+  },
+  {
+    "id": 5,
+    "title": "The Hobbit",
+    "author": "J.R.R. Tolkien",
+    "genre": "Fantasy",
+    "cover_url": "https://covers.openlibrary.org/b/isbn/9780547928227-M.jpg",
+    "created_at": "2026-01-18T11:00:00Z",
+    "reviews": [
+      {
+        "id": 10,
+        "book_id": 5,
+        "rating": 5,
+        "text": "The perfect adventure story. Bilbo's journey never gets old.",
+        "created_at": "2026-01-19T14:00:00Z"
+      },
+      {
+        "id": 11,
+        "book_id": 5,
+        "rating": 4,
+        "text": "Charming and whimsical. A great entry point into Middle-earth.",
+        "created_at": "2026-01-20T10:30:00Z"
+      }
+    ]
+  },
+  {
+    "id": 6,
+    "title": "Murder on the Orient Express",
+    "author": "Agatha Christie",
+    "genre": "Mystery",
+    "cover_url": "https://covers.openlibrary.org/b/isbn/9780062693662-M.jpg",
+    "created_at": "2026-01-10T14:00:00Z",
+    "reviews": [
+      {
+        "id": 12,
+        "book_id": 6,
+        "rating": 4,
+        "text": "Christie at her cleverest. The twist ending is legendary for good reason.",
+        "created_at": "2026-01-12T09:00:00Z"
+      },
+      {
+        "id": 13,
+        "book_id": 6,
+        "rating": 3,
+        "text": "Enjoyable but a bit dated. The solution feels more like a thought experiment than a mystery.",
+        "created_at": "2026-01-14T16:00:00Z"
+      }
+    ]
+  },
+  {
+    "id": 7,
+    "title": "Dune",
+    "author": "Frank Herbert",
+    "genre": "Sci-Fi",
+    "cover_url": "https://covers.openlibrary.org/b/isbn/9780441172719-M.jpg",
+    "created_at": "2026-01-16T10:00:00Z",
+    "reviews": [
+      {
+        "id": 14,
+        "book_id": 7,
+        "rating": 5,
+        "text": "Epic in every sense. The ecology, politics, and religion interweave masterfully.",
+        "created_at": "2026-01-17T11:00:00Z"
+      },
+      {
+        "id": 15,
+        "book_id": 7,
+        "rating": 4,
+        "text": "Dense but rewarding. Herbert built one of sci-fi's richest universes.",
+        "created_at": "2026-01-19T08:30:00Z"
+      }
+    ]
+  },
+  {
+    "id": 8,
+    "title": "The Big Sleep",
+    "author": "Raymond Chandler",
+    "genre": "Mystery",
+    "cover_url": "https://covers.openlibrary.org/b/isbn/9780394758282-M.jpg",
+    "created_at": "2026-01-11T09:30:00Z",
+    "reviews": [
+      {
+        "id": 16,
+        "book_id": 8,
+        "rating": 4,
+        "text": "Chandler's prose is intoxicating. Philip Marlowe is the quintessential detective.",
+        "created_at": "2026-01-13T14:00:00Z"
+      }
+    ]
+  },
+  {
+    "id": 9,
+    "title": "Sapiens",
+    "author": "Yuval Noah Harari",
+    "genre": "Non-Fiction",
+    "cover_url": "https://covers.openlibrary.org/b/isbn/9780062316097-M.jpg",
+    "created_at": "2026-01-17T13:00:00Z",
+    "reviews": [
+      {
+        "id": 17,
+        "book_id": 9,
+        "rating": 4,
+        "text": "Mind-expanding overview of human history. Some claims are debatable but it makes you think.",
+        "created_at": "2026-01-18T10:00:00Z"
+      },
+      {
+        "id": 18,
+        "book_id": 9,
+        "rating": 3,
+        "text": "Interesting but oversimplifies complex topics. Good as a starting point, not an authority.",
+        "created_at": "2026-01-20T15:00:00Z"
+      }
+    ]
+  },
+  {
+    "id": 10,
+    "title": "The Shining",
+    "author": "Stephen King",
+    "genre": "Horror",
+    "cover_url": "https://covers.openlibrary.org/b/isbn/9780307743657-M.jpg",
+    "created_at": "2026-01-14T16:00:00Z",
+    "reviews": [
+      {
+        "id": 19,
+        "book_id": 10,
+        "rating": 4,
+        "text": "Genuinely unsettling. King builds dread like no one else.",
+        "created_at": "2026-01-16T11:00:00Z"
+      },
+      {
+        "id": 20,
+        "book_id": 10,
+        "rating": 5,
+        "text": "The Overlook Hotel is one of fiction's greatest settings. Pure psychological horror.",
+        "created_at": "2026-01-18T13:30:00Z"
+      }
+    ]
+  },
+  {
+    "id": 11,
+    "title": "Neuromancer",
+    "author": "William Gibson",
+    "genre": "Sci-Fi",
+    "cover_url": "https://covers.openlibrary.org/b/isbn/9780441569595-M.jpg",
+    "created_at": "2026-01-19T08:00:00Z",
+    "reviews": []
+  },
+  {
+    "id": 12,
+    "title": "And Then There Were None",
+    "author": "Agatha Christie",
+    "genre": "Mystery",
+    "cover_url": "https://covers.openlibrary.org/b/isbn/9780062073488-M.jpg",
+    "created_at": "2026-01-13T10:00:00Z",
+    "reviews": [
+      {
+        "id": 21,
+        "book_id": 12,
+        "rating": 5,
+        "text": "The best mystery novel ever written. The tension is unbearable in the best way.",
+        "created_at": "2026-01-15T09:00:00Z"
+      },
+      {
+        "id": 22,
+        "book_id": 12,
+        "rating": 4,
+        "text": "Perfectly plotted. Christie was a master of misdirection.",
+        "created_at": "2026-01-17T14:30:00Z"
+      }
+    ]
+  },
+  {
+    "id": 13,
+    "title": "A Game of Thrones",
+    "author": "George R.R. Martin",
+    "genre": "Fantasy",
+    "cover_url": "https://covers.openlibrary.org/b/isbn/9780553593716-M.jpg",
+    "created_at": "2026-01-15T12:00:00Z",
+    "reviews": [
+      {
+        "id": 23,
+        "book_id": 13,
+        "rating": 5,
+        "text": "Gritty, unpredictable, and deeply human. Martin redefined epic fantasy.",
+        "created_at": "2026-01-17T10:00:00Z"
+      },
+      {
+        "id": 24,
+        "book_id": 13,
+        "rating": 3,
+        "text": "Great writing but excessively violent. The plot threads multiply faster than they resolve.",
+        "created_at": "2026-01-19T16:00:00Z"
+      }
+    ]
+  },
+  {
+    "id": 14,
+    "title": "Thinking, Fast and Slow",
+    "author": "Daniel Kahneman",
+    "genre": "Non-Fiction",
+    "cover_url": "https://covers.openlibrary.org/b/isbn/9780374533557-M.jpg",
+    "created_at": "2026-01-20T09:00:00Z",
+    "reviews": []
+  },
+  {
+    "id": 15,
+    "title": "The Great Gatsby",
+    "author": "F. Scott Fitzgerald",
+    "genre": "Literary Fiction",
+    "cover_url": "https://covers.openlibrary.org/b/isbn/9780743273565-M.jpg",
+    "created_at": "2026-01-11T11:00:00Z",
+    "reviews": [
+      {
+        "id": 25,
+        "book_id": 15,
+        "rating": 4,
+        "text": "Beautiful prose and a devastating portrait of the American Dream.",
+        "created_at": "2026-01-13T10:30:00Z"
+      },
+      {
+        "id": 26,
+        "book_id": 15,
+        "rating": 5,
+        "text": "Short but perfect. Every sentence is crafted with care.",
+        "created_at": "2026-01-16T14:00:00Z"
+      }
+    ]
+  },
+  {
+    "id": 16,
+    "title": "The Left Hand of Darkness",
+    "author": "Ursula K. Le Guin",
+    "genre": "Sci-Fi",
+    "cover_url": "https://covers.openlibrary.org/b/isbn/9780441478125-M.jpg",
+    "created_at": "2026-01-12T14:00:00Z",
+    "reviews": [
+      {
+        "id": 27,
+        "book_id": 16,
+        "rating": 5,
+        "text": "Le Guin uses sci-fi to explore gender and society in ways that feel decades ahead of their time.",
+        "created_at": "2026-01-14T09:00:00Z"
+      },
+      {
+        "id": 28,
+        "book_id": 16,
+        "rating": 4,
+        "text": "Thoughtful and beautifully written. The world of Gethen is fascinating.",
+        "created_at": "2026-01-16T12:00:00Z"
+      }
+    ]
+  },
+  {
+    "id": 17,
+    "title": "The Name of the Wind",
+    "author": "Patrick Rothfuss",
+    "genre": "Fantasy",
+    "cover_url": "https://covers.openlibrary.org/b/isbn/9780756404079-M.jpg",
+    "created_at": "2026-02-07T10:00:00Z",
+    "reviews": [
+      {
+        "id": 29,
+        "book_id": 17,
+        "rating": 5,
+        "text": "Rothfuss writes with a poet's touch. Kvothe's story is utterly compelling.",
+        "created_at": "2026-02-08T11:00:00Z"
+      },
+      {
+        "id": 30,
+        "book_id": 17,
+        "rating": 4,
+        "text": "Gorgeous prose and a fascinating magic system. Just wish book 3 would come out.",
+        "created_at": "2026-02-09T09:30:00Z"
+      }
+    ]
+  },
+  {
+    "id": 18,
+    "title": "All the Light We Cannot See",
+    "author": "Anthony Doerr",
+    "genre": "Historical Fiction",
+    "cover_url": "https://covers.openlibrary.org/b/isbn/9781501173219-M.jpg",
+    "created_at": "2026-02-08T14:00:00Z",
+    "reviews": [
+      {
+        "id": 31,
+        "book_id": 18,
+        "rating": 5,
+        "text": "Stunningly beautiful. Doerr's prose is luminous and the parallel stories are heartbreaking.",
+        "created_at": "2026-02-09T10:00:00Z"
+      },
+      {
+        "id": 32,
+        "book_id": 18,
+        "rating": 4,
+        "text": "A deeply moving WWII novel. The short chapters create an almost cinematic pace.",
+        "created_at": "2026-02-09T16:00:00Z"
+      }
+    ]
+  },
+  {
+    "id": 19,
+    "title": "The Hitchhiker's Guide to the Galaxy",
+    "author": "Douglas Adams",
+    "genre": "Sci-Fi",
+    "cover_url": "https://covers.openlibrary.org/b/isbn/9780345391803-M.jpg",
+    "created_at": "2026-02-09T09:00:00Z",
+    "reviews": []
+  },
+  {
+    "id": 20,
+    "title": "To Kill a Mockingbird",
+    "author": "Harper Lee",
+    "genre": "Literary Fiction",
+    "cover_url": "https://covers.openlibrary.org/b/isbn/9780061120084-M.jpg",
+    "created_at": "2026-02-10T08:00:00Z",
+    "reviews": [
+      {
+        "id": 33,
+        "book_id": 20,
+        "rating": 5,
+        "text": "A powerful story about justice and compassion. Atticus Finch is an unforgettable character.",
+        "created_at": "2026-02-10T10:00:00Z"
+      },
+      {
+        "id": 34,
+        "book_id": 20,
+        "rating": 5,
+        "text": "Required reading for a reason. Scout's perspective makes difficult themes accessible.",
+        "created_at": "2026-02-10T12:00:00Z"
+      },
+      {
+        "id": 35,
+        "book_id": 20,
+        "rating": 4,
+        "text": "Timeless and moving. The courtroom scenes are riveting.",
+        "created_at": "2026-02-10T14:00:00Z"
+      }
+    ]
+  }
+]

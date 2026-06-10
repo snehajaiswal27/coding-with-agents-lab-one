@@ -1,0 +1,5 @@
+# Default owners for everything in the repo
+* @DataDog/training
+
+# Protect the CODEOWNERS file itself
+.github/CODEOWNERS @DataDog/training

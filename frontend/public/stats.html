@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ShelfLife - Stats</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header>
+    <nav>
+      <a href="/" class="logo">ShelfLife</a>
+      <div class="nav-links">
+        <a href="/">Catalog</a>
+        <a href="/stats.html" class="active">Stats</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <h2>Club Stats</h2>
+    <div class="stats-cards">
+      <div class="stat-card">
+        <div class="stat-value" id="total-books">-</div>
+        <div class="stat-label">Total Books</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value" id="avg-rating">-</div>
+        <div class="stat-label">Avg Rating</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value" id="total-reviews">-</div>
+        <div class="stat-label">Total Reviews</div>
+      </div>
+    </div>
+
+    <section class="genre-section">
+      <h2>Genre Breakdown</h2>
+      <div id="genre-chart"></div>
+    </section>
+  </main>
+
+  <script src="/app.js"></script>
+</body>
+</html>
