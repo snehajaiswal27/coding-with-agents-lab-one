@@ -82,3 +82,26 @@ func nextReviewID() int {
 	}
 	return max + 1
 }
+
+func computeAvgRating(b Book) float64 {
+	if len(b.Reviews) == 0 {
+		return 0
+	}
+	sum := 0
+	for _, r := range b.Reviews {
+		sum += r.Rating
+	}
+	return float64(sum) / float64(len(b.Reviews))
+}
+
+type BookWithRating struct {
+	Book
+	AverageRating float64 `json:"average_rating"`
+}
+
+type BooksPageResponse struct {
+	Books      []BookWithRating `json:"books"`
+	TotalCount int              `json:"total_count"`
+	Page       int              `json:"page"`
+	TotalPages int              `json:"total_pages"`
+}

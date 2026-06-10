@@ -42,9 +42,28 @@
       </form>
     </section>
 
+    <section class="search-section">
+      <div class="search-controls">
+        <input type="text" id="search-q" placeholder="Search by title or author…">
+        <select id="search-genre">
+          <option value="">All genres</option>
+        </select>
+        <select id="search-min-rating">
+          <option value="">Any rating</option>
+          <option value="1">1+ ★</option>
+          <option value="2">2+ ★</option>
+          <option value="3">3+ ★</option>
+          <option value="4">4+ ★</option>
+          <option value="5">5 ★</option>
+        </select>
+        <button id="search-btn" type="button">Search</button>
+      </div>
+    </section>
+
     <section class="catalog-section">
       <h2>Book Catalog</h2>
       <div id="book-grid" class="book-grid"></div>
+      <div id="pagination-controls"></div>
     </section>
   </main>
 

@@ -14,6 +14,14 @@ interface Book {
   cover_url: string;
   created_at: string;
   reviews: Review[];
+  average_rating: number;
+}
+
+interface BooksPageResponse {
+  books: Book[];
+  total_count: number;
+  page: number;
+  total_pages: number;
 }
 
 interface StatsResponse {
@@ -36,15 +44,45 @@ if (path === "/" || path === "/index.html") {
 // Catalog page
 async function initCatalog(): Promise<void> {
   const grid = document.getElementById("book-grid")!;
+  const pagination = document.getElementById("pagination-controls")!;
   const form = document.getElementById("add-book-form") as HTMLFormElement;
+  const searchBtn = document.getElementById("search-btn")!;
+  const searchQ = document.getElementById("search-q") as HTMLInputElement;
+  const searchGenre = document.getElementById("search-genre") as HTMLSelectElement;
+  const searchMinRating = document.getElementById("search-min-rating") as HTMLSelectElement;
 
-  try {
-    const res = await fetch("/api/books");
-    const books: Book[] = await res.json();
-    renderBookGrid(grid, books);
-  } catch {
-    grid.innerHTML = '<p class="error-message">Failed to load books.</p>';
-  }
+  await loadGenres(searchGenre);
+
+  // Restore form state from URL on load
+  const params = new URLSearchParams(window.location.search);
+  searchQ.value = params.get("q") || "";
+  const genreParam = params.get("genre") || "";
+  if (genreParam) searchGenre.value = genreParam;
+  const ratingParam = params.get("minRating") || "";
+  if (ratingParam) searchMinRating.value = ratingParam;
+  const initialPage = parseInt(params.get("page") || "1") || 1;
+
+  await fetchAndRender(initialPage);
+
+  searchBtn.addEventListener("click", () => fetchAndRender(1));
+  searchQ.addEventListener("keydown", (e) => {
+    if (e.key === "Enter") fetchAndRender(1);
+  });
+
+  window.addEventListener("popstate", () => {
+    const p = new URLSearchParams(window.location.search);
+    searchQ.value = p.get("q") || "";
+    searchGenre.value = p.get("genre") || "";
+    searchMinRating.value = p.get("minRating") || "";
+    fetchAndRender(parseInt(p.get("page") || "1") || 1);
+  });
+
+  pagination.addEventListener("click", (e) => {
+    const btn = (e.target as HTMLElement).closest("[data-page]");
+    if (!btn) return;
+    const p = parseInt((btn as HTMLElement).dataset.page!);
+    if (!isNaN(p)) fetchAndRender(p);
+  });
 
   form.addEventListener("submit", async (e) => {
     e.preventDefault();
@@ -67,16 +105,66 @@ async function initCatalog(): Promise<void> {
       }
 
       form.reset();
-      const booksRes = await fetch("/api/books");
-      const books: Book[] = await booksRes.json();
-      renderBookGrid(grid, books);
+      searchQ.value = "";
+      searchGenre.value = "";
+      searchMinRating.value = "";
+      history.pushState(null, "", "/");
+      await loadGenres(searchGenre);
+      await fetchAndRender(1);
     } catch {
       alert("Failed to add book. Please try again.");
     }
   });
+
+  async function fetchAndRender(page: number): Promise<void> {
+    const p = new URLSearchParams();
+    const q = searchQ.value.trim();
+    const genre = searchGenre.value;
+    const minRating = searchMinRating.value;
+    if (q) p.set("q", q);
+    if (genre) p.set("genre", genre);
+    if (minRating) p.set("minRating", minRating);
+    if (page > 1) p.set("page", String(page));
+
+    const qs = p.toString();
+    history.pushState(null, "", qs ? "?" + qs : "/");
+
+    try {
+      const res = await fetch("/api/books" + (qs ? "?" + qs : ""));
+      const data: BooksPageResponse = await res.json();
+      renderBookGrid(grid, data.books);
+      renderPagination(pagination, data.page, data.total_pages);
+    } catch {
+      grid.innerHTML = '<p class="error-message">Failed to load books.</p>';
+      pagination.innerHTML = "";
+    }
+  }
+}
+
+async function loadGenres(select: HTMLSelectElement): Promise<void> {
+  try {
+    const res = await fetch("/api/genres");
+    const genres: string[] = await res.json();
+    const current = select.value;
+    select.innerHTML = '<option value="">All genres</option>';
+    for (const g of genres) {
+      const opt = document.createElement("option");
+      opt.value = g;
+      opt.textContent = g;
+      select.appendChild(opt);
+    }
+    if (current) select.value = current;
+  } catch {
+    // Leave the static option in place on error
+  }
 }
 
 function renderBookGrid(container: HTMLElement, books: Book[]): void {
+  if (books.length === 0) {
+    container.innerHTML = '<p class="empty-state">No books found.</p>';
+    return;
+  }
+
   container.innerHTML = books.map((book) => renderBookCard(book)).join("");
 
   container.querySelectorAll(".book-card").forEach((card) => {
@@ -85,6 +173,19 @@ function renderBookGrid(container: HTMLElement, books: Book[]): void {
       window.location.href = `/book.html?id=${id}`;
     });
   });
+}
+
+function renderPagination(container: HTMLElement, page: number, totalPages: number): void {
+  if (totalPages <= 1) {
+    container.innerHTML = "";
+    return;
+  }
+
+  container.innerHTML = `
+    <button class="pagination-btn" data-page="${page - 1}" ${page === 1 ? "disabled" : ""}>← Prev</button>
+    <span class="page-indicator">Page ${page} of ${totalPages}</span>
+    <button class="pagination-btn" data-page="${page + 1}" ${page === totalPages ? "disabled" : ""}>Next →</button>
+  `;
 }
 
 function renderBookCard(book: Book): string {

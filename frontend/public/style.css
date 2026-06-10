@@ -330,6 +330,96 @@ textarea {
   min-width: 30px;
 }
 
+/* Search controls */
+.search-section {
+  background: #fff;
+  padding: 1rem 1.5rem;
+  border-radius: 8px;
+  margin-bottom: 1.5rem;
+  border: 1px solid #E2E2F0;
+}
+
+.search-controls {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+#search-q {
+  flex: 1;
+  min-width: 200px;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  font-size: 0.95rem;
+}
+
+#search-q:focus-visible {
+  outline: none;
+  border-color: #632CA6;
+  box-shadow: 0 0 0 3px rgba(99, 44, 166, 0.15);
+}
+
+#search-genre,
+#search-min-rating {
+  padding: 0.5rem 0.75rem;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  font-size: 0.95rem;
+  background: #fff;
+}
+
+#search-genre:focus-visible,
+#search-min-rating:focus-visible {
+  outline: none;
+  border-color: #632CA6;
+  box-shadow: 0 0 0 3px rgba(99, 44, 166, 0.15);
+}
+
+/* Pagination */
+#pagination-controls {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 2rem;
+}
+
+.pagination-btn {
+  background: #632CA6;
+  color: #fff;
+  border: none;
+  padding: 0.5rem 1.25rem;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  font-weight: 500;
+  transition: background 0.15s ease;
+}
+
+.pagination-btn:hover:not(:disabled) {
+  background: #4A1F7A;
+}
+
+.pagination-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.page-indicator {
+  color: #666;
+  font-size: 0.9rem;
+}
+
+/* Empty state */
+.empty-state {
+  color: #999;
+  text-align: center;
+  padding: 3rem 1rem;
+  font-size: 1rem;
+}
+
 /* Utility */
 .error-message {
   background: #fff;
