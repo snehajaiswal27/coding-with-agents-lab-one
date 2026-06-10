@@ -4,7 +4,9 @@ import (
 	"encoding/json"
 	"fmt"
 	"log"
+	"math"
 	"net/http"
+	"sort"
 	"strconv"
 	"strings"
 	"time"
@@ -22,9 +24,98 @@ func jsonOK(w http.ResponseWriter, data any) {
 }
 
 func handleGetBooks(w http.ResponseWriter, r *http.Request) {
+	q := strings.ToLower(strings.TrimSpace(r.URL.Query().Get("q")))
+	genre := strings.TrimSpace(r.URL.Query().Get("genre"))
+	minRatingStr := r.URL.Query().Get("minRating")
+	pageStr := r.URL.Query().Get("page")
+	limitStr := r.URL.Query().Get("limit")
+
+	minRating := 0
+	if minRatingStr != "" {
+		if v, err := strconv.Atoi(minRatingStr); err == nil {
+			minRating = v
+		}
+	}
+	page := 1
+	if v, err := strconv.Atoi(pageStr); err == nil && v > 0 {
+		page = v
+	}
+	limit := 12
+	if v, err := strconv.Atoi(limitStr); err == nil && v > 0 {
+		limit = v
+	}
+
 	mu.Lock()
 	defer mu.Unlock()
-	jsonOK(w, books)
+
+	filtered := make([]Book, 0, len(books))
+	for _, b := range books {
+		if q != "" {
+			haystack := strings.ToLower(b.Title + " " + b.Author)
+			if !strings.Contains(haystack, q) {
+				continue
+			}
+		}
+		if genre != "" && b.Genre != genre {
+			continue
+		}
+		if minRating > 0 {
+			if len(b.Reviews) == 0 {
+				continue
+			}
+			if computeAvgRating(b) < float64(minRating) {
+				continue
+			}
+		}
+		filtered = append(filtered, b)
+	}
+
+	totalCount := len(filtered)
+	totalPages := int(math.Ceil(float64(totalCount) / float64(limit)))
+	if totalPages < 1 {
+		totalPages = 1
+	}
+	if page > totalPages {
+		page = totalPages
+	}
+
+	start := (page - 1) * limit
+	end := start + limit
+	if end > totalCount {
+		end = totalCount
+	}
+	pageBooks := filtered[start:end]
+
+	result := make([]BookWithRating, len(pageBooks))
+	for i, b := range pageBooks {
+		result[i] = BookWithRating{Book: b, AverageRating: computeAvgRating(b)}
+	}
+
+	jsonOK(w, BooksPageResponse{
+		Books:      result,
+		TotalCount: totalCount,
+		Page:       page,
+		TotalPages: totalPages,
+	})
+}
+
+func handleGetGenres(w http.ResponseWriter, r *http.Request) {
+	mu.Lock()
+	defer mu.Unlock()
+
+	seen := map[string]bool{}
+	var genres []string
+	for _, b := range books {
+		if b.Genre != "" && !seen[b.Genre] {
+			seen[b.Genre] = true
+			genres = append(genres, b.Genre)
+		}
+	}
+	sort.Strings(genres)
+	if genres == nil {
+		genres = []string{}
+	}
+	jsonOK(w, genres)
 }
 
 func handleCreateBook(w http.ResponseWriter, r *http.Request) {
@@ -182,6 +273,7 @@ func main() {
 	mux.HandleFunc("GET /api/books/{id}", handleGetBook)
 	mux.HandleFunc("POST /api/books/{id}/reviews", handleCreateReview)
 	mux.HandleFunc("GET /api/stats", handleGetStats)
+	mux.HandleFunc("GET /api/genres", handleGetGenres)
 
 	mux.Handle("/", http.FileServer(http.Dir("../frontend/public")))
 
