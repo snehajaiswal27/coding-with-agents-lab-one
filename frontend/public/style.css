@@ -180,6 +180,21 @@ textarea {
   font-weight: 500;
 }
 
+.badge-new {
+  display: inline-block;
+  position: absolute;
+  top: 0.5rem;
+  right: 0.5rem;
+  z-index: 1;
+  background: #F0830E;
+  color: #fff;
+  padding: 0.2rem 0.6rem;
+  border-radius: 12px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
 .book-card-body .date {
   color: #999;
   font-size: 0.8rem;
